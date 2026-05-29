@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookMyMovie - Theatre Registration</title>
+
+  <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+  />
+
+  <link
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+          rel="stylesheet"
+  />
+
+  <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0f172a;
+      --secondary: #06b6d4;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --light: #f8fafc;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(
+              135deg,
+              #0f172a,
+              #1e293b,
+              #312e81,
+              #7c3aed
+      );
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #06b6d4 !important;
+    }
+
+    .navbar-brand i {
+      color: #ec4899;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin-left: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #06b6d4 !important;
+      transform: translateY(-2px);
+    }
+
+    /* MAIN */
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 850px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      padding: 45px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-title {
+      text-align: center;
+      color: white;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 35px;
+    }
+
+    .form-title span {
+      color: #06b6d4;
+    }
+
+    .form-label {
+      color: white;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      padding-left: 15px;
+      font-size: 15px;
+    }
+
+    textarea.form-control {
+      height: auto;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid #06b6d4;
+      box-shadow: none;
+    }
+
+    .error {
+      color: #ffb3b3;
+      font-size: 14px;
+    }
+
+    /* BUTTON */
+
+    .btn-register {
+      width: 100%;
+      height: 55px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      transition: 0.4s;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+    }
+
+    /* LINK */
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 20px;
+      color: white;
+    }
+
+    .bottom-text a {
+      color: #06b6d4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .bottom-text a:hover {
+      color: #ec4899;
+    }
+
+    /* ALERT */
+
+    .alert-container {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      z-index: 1000;
+      width: 350px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: rgba(15, 23, 42, 0.9);
+      color: white;
+      padding: 18px 0;
+      margin-top: auto;
+    }
+
+    .footer h5 {
+      color: #06b6d4;
+      font-weight: 600;
+    }
+
+    .footer p {
+      margin-bottom: 5px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 30px 20px;
+      }
+
+      .form-title {
+        font-size: 2rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="fas fa-film"></i> BookMyMovie
+    </a>
+
+    <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/">
+            <i class="fas fa-home"></i> Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/customer/signup">
+            <i class="fas fa-user-plus"></i> Register
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/login">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ALERTS -->
+
+<div class="alert-container">
+  <div
+          class="alert alert-success alert-dismissible fade show text-center"
+          th:if="${session.success}"
+          role="alert"
+  >
+    <span th:text="${session.success}"></span>
+
+    <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+    ></button>
+  </div>
+
+  <div
+          class="alert alert-danger alert-dismissible fade show text-center"
+          th:if="${session.failure}"
+          role="alert"
+  >
+    <span th:text="${session.failure}"></span>
+
+    <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+    ></button>
+  </div>
+</div>
+
+<th:block th:text="${@sessionMessageRemover.removeMessage()}"></th:block>
+
+<!-- MAIN -->
+
+<main>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="form-container">
+
+          <h2 class="form-title">
+            <span>Theatre</span> Registration
+          </h2>
+
+          <form
+                  action="/theatre/signup"
+                  method="post"
+                  th:object="${theatre}"
+          >
+
+            <div class="mb-4">
+              <label class="form-label">Theatre Name</label>
+
+              <input
+                      type="text"
+                      class="form-control"
+                      th:field="*{name}"
+                      placeholder="Enter theatre name"
+                      required
+              />
+
+              <span th:errors="*{name}" class="error"></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Address</label>
+
+              <textarea
+                      class="form-control"
+                      rows="4"
+                      th:field="*{address}"
+                      placeholder="Enter theatre address"
+                      required
+              ></textarea>
+
+              <span th:errors="*{address}" class="error"></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Mobile</label>
+
+              <input
+                      type="tel"
+                      class="form-control"
+                      th:field="*{mobile}"
+                      placeholder="Enter mobile number"
+                      required
+              />
+
+              <span th:errors="*{mobile}" class="error"></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Email</label>
+
+              <input
+                      type="email"
+                      class="form-control"
+                      th:field="*{email}"
+                      placeholder="Enter email"
+                      required
+              />
+
+              <span th:errors="*{email}" class="error"></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+
+              <input
+                      type="password"
+                      class="form-control"
+                      th:field="*{password}"
+                      placeholder="Create password"
+                      required
+              />
+
+              <span th:errors="*{password}" class="error"></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Confirm Password</label>
+
+              <input
+                      type="password"
+                      class="form-control"
+                      th:field="*{confirmPassword}"
+                      placeholder="Confirm password"
+                      required
+              />
+
+              <span
+                      th:errors="*{confirmPassword}"
+                      class="error"
+              ></span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Licence Number</label>
+
+              <input
+                      type="text"
+                      class="form-control"
+                      th:field="*{licenceNumber}"
+                      placeholder="Enter licence number"
+                      required
+              />
+
+              <span
+                      th:errors="*{licenceNumber}"
+                      class="error"
+              ></span>
+            </div>
+
+            <button type="submit" class="btn-register">
+              <i class="fas fa-ticket-alt"></i>
+              Register Theatre
+            </button>
+
+          </form>
+
+          <div class="bottom-text">
+            Want to register as a customer?
+            <a href="/customer/signup">Click here</a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <h5>BookMyMovie</h5>
+        <p>Your one-stop solution for movie ticket booking.</p>
+      </div>
+
+      <div class="col-md-6 text-md-end">
+        <h5>Contact Us</h5>
+        <p>Email: info@bookmymovie.com</p>
+        <p>Phone: +91 9876543210</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTO ALERT CLOSE -->
+
+<script>
+  setTimeout(function () {
+    var alerts = document.querySelectorAll(".alert");
+
+    alerts.forEach(function (alert) {
+      var bsAlert = new bootstrap.Alert(alert);
+      bsAlert.close();
+    });
+  }, 3000);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

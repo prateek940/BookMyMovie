@@ -1,0 +1,64 @@
+/* =========================
+   FORCE DARK THEME INPUTS
+========================= */
+
+.form-control,
+.form-select {
+  background: rgba(255,255,255,0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  border-radius: 14px !important;
+  height: 55px !important;
+  padding: 12px 18px !important;
+  box-shadow: none !important;
+}
+
+/* PLACEHOLDER */
+
+.form-control::placeholder {
+  color: #dbeafe !important;
+}
+
+/* FOCUS */
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+  border-color: #00b4ff !important;
+  box-shadow: 0 0 0 4px rgba(0,180,255,0.2) !important;
+}
+
+/* DROPDOWN OPTIONS */
+
+.form-select option {
+  background-color: #1d3557 !important;
+  color: white !important;
+}
+
+/* DATE FIELD */
+
+input[type="date"] {
+  color: white !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* BUTTON */
+
+.btn-primary {
+  background: linear-gradient(135deg, #00b4ff, #0077b6) !important;
+  border: none !important;
+  color: white !important;
+}
+
+/* FORM CARD */
+
+.form-container {
+  background: rgba(44, 62, 80, 0.85) !important;
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 40px;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Add Show - BookMyMovie</title>
+
+  <th:block th:insert="~{fragments/head.html}" />
+
+  <style>
+    :root {
+      --primary-color: #032541;
+      --secondary-color: #01b4e4;
+      --background-color: #f4f6f9;
+    }
+
+    body {
+      background: var(--background-color);
+      font-family: Arial, sans-serif;
+    }
+
+    .main-container {
+      min-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 15px;
+    }
+
+    .show-card {
+      width: 100%;
+      max-width: 650px;
+      background: white;
+      border-radius: 15px;
+      padding: 35px;
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .show-title {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .btn-add {
+      background: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-add:hover {
+      background: #0099c9;
+    }
+  </style>
+</head>
+
+<body>
+
+<th:block th:insert="~{/fragments/navbar.html}" />
+
+<th:block th:insert="~{/fragments/message.html}" />
+
+<div class="main-container">
+
+  <div class="show-card">
+
+    <h2 class="show-title">Add New Show</h2>
+
+    <form action="/theatre/add-show" method="post">
+
+      <div class="mb-3">
+        <label class="form-label">Select Screen</label>
+
+        <select name="screenId" class="form-select" required>
+
+          <option value="">Choose Screen</option>
+
+          <option
+                  th:each="screen : ${screens}"
+                  th:value="${screen.id}"
+                  th:text="${screen.name}">
+          </option>
+
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Select Movie</label>
+
+        <select name="movieId" class="form-select" required>
+
+          <option value="">Choose Movie</option>
+
+          <option
+                  th:each="movie : ${movies}"
+                  th:value="${movie.id}"
+                  th:text="${movie.name}">
+          </option>
+
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Show Date</label>
+
+        <input
+                type="date"
+                name="showDate"
+                class="form-control"
+                required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Show Timing</label>
+
+        <select name="timing" class="form-select" required>
+
+          <option value="">Choose Timing</option>
+
+          <option value="1">10:00 AM</option>
+          <option value="2">01:00 PM</option>
+          <option value="3">04:00 PM</option>
+          <option value="4">07:00 PM</option>
+          <option value="5">10:00 PM</option>
+
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Ticket Price (₹)</label>
+
+        <input
+                type="number"
+                name="ticketPrice"
+                class="form-control"
+                placeholder="Enter ticket price"
+                required>
+      </div>
+
+      <button type="submit" class="btn-add">
+        Add Show
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<th:block th:insert="~{/fragments/footer.html}" />
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

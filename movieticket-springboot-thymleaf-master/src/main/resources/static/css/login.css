@@ -1,0 +1,167 @@
+:root {
+  --primary-color: #0f172a;
+  --secondary-color: #ff4d6d;
+  --third-color: #7c3aed;
+  --background-color: #f1f5f9;
+  --text-color: #1e293b;
+  --glass-bg: rgba(255, 255, 255, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background:
+          linear-gradient(rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.75)),
+          url("/images/bg1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+}
+
+/* Login Card */
+.form-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  border-radius: 25px;
+  backdrop-filter: blur(18px);
+  background: var(--glass-bg);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow:
+          0 8px 32px rgba(0,0,0,0.3),
+          0 0 25px rgba(255, 77, 109, 0.3);
+  animation: fadeIn 1s ease;
+}
+
+/* Heading */
+.form-container h2 {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* Labels */
+.form-label {
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 14px;
+  border: none;
+  padding: 14px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.form-control:focus {
+  background: rgba(255,255,255,0.25);
+  color: white;
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 0 15px rgba(255,77,109,0.5);
+}
+
+/* Button */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(
+          135deg,
+          var(--secondary-color),
+          var(--third-color)
+  );
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: white;
+  margin-top: 10px;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 18px rgba(255,77,109,0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(124,58,237,0.6);
+}
+
+/* Signup text */
+.text-center p {
+  color: rgba(255,255,255,0.9);
+  margin-top: 20px;
+}
+
+.text-center a {
+  color: #ffd166;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.text-center a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-container {
+    padding: 30px 20px;
+  }
+
+  .form-container h2 {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-container {
+    border-radius: 18px;
+  }
+
+  .form-container h2 {
+    font-size: 1.7rem;
+  }
+}

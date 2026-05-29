@@ -1,0 +1,223 @@
+:root {
+  --primary-color: #032541;
+  --secondary-color: #01b4e4;
+  --background-color: #f4f7fb;
+  --text-color: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+  font-family: "Poppins", sans-serif;
+
+  background:
+          linear-gradient(
+                  rgba(3, 37, 65, 0.82),
+                  rgba(2, 12, 27, 0.88)
+          ),
+          url("/images/bg1.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  color: var(--text-color);
+}
+
+/* MAIN */
+
+main {
+  flex: 1 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px 15px;
+}
+
+/* CARD */
+
+.card {
+  border: none;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.35),
+          0 0 25px rgba(1, 180, 228, 0.2);
+
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+          0 18px 45px rgba(0, 0, 0, 0.45),
+          0 0 35px rgba(1, 180, 228, 0.35);
+}
+
+/* CARD BODY */
+
+.card-body {
+  padding: 45px;
+}
+
+/* TITLE */
+
+.card-title {
+  color: white;
+
+  font-size: 3rem;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  margin-bottom: 35px;
+
+  position: relative;
+}
+
+.card-title::after {
+  content: "";
+
+  width: 100px;
+  height: 5px;
+
+  background: linear-gradient(
+          to right,
+          #01b4e4,
+          #00d4ff
+  );
+
+  display: block;
+
+  margin: 12px auto 0;
+
+  border-radius: 10px;
+}
+
+/* LABELS */
+
+.form-label {
+  color: #ffffff;
+
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+  font-size: 1rem;
+}
+
+/* INPUTS */
+
+.form-control {
+  background: rgba(255, 255, 255, 0.14);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 14px;
+
+  padding: 14px 18px;
+
+  color: white;
+
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.18);
+
+  border-color: var(--secondary-color);
+
+  box-shadow: 0 0 18px rgba(1, 180, 228, 0.5);
+
+  transform: scale(1.01);
+
+  color: white;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+/* BUTTON */
+
+.btn-primary {
+  background: linear-gradient(
+          135deg,
+          #01b4e4,
+          #0077ff
+  );
+
+  border: none;
+
+  border-radius: 14px;
+
+  padding: 14px;
+
+  font-size: 1.1rem;
+
+  font-weight: bold;
+
+  letter-spacing: 0.5px;
+
+  transition: all 0.35s ease;
+
+  box-shadow: 0 8px 20px rgba(1, 180, 228, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(
+          135deg,
+          #0099c9,
+          #005eff
+  );
+
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow: 0 12px 28px rgba(1, 180, 228, 0.5);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .card-body {
+    padding: 30px 20px;
+  }
+
+  .card-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .card {
+    border-radius: 20px;
+  }
+
+  .card-title {
+    font-size: 1.7rem;
+  }
+}

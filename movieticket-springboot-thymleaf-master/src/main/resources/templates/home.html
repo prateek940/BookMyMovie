@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+  <title>BookMyMovie - Movie Ticket Booking</title>
+
+  <th:block th:insert="~{/fragments/head.html}" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Home CSS -->
+  <link rel="stylesheet" href="/css/home.css">
+
+</head>
+
+<body>
+
+<th:block th:insert="~{/fragments/navbar.html}" />
+
+<th:block th:insert="~{/fragments/message.html}" />
+
+<main>
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <header class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+            <span class="hero-tag">
+                ONLINE MOVIE TICKET BOOKING
+            </span>
+
+      <h1 class="hero-title">
+        Book Movies <br>
+        The Smart Way
+      </h1>
+
+      <p class="hero-subtitle">
+        Search movies, compare shows, check seat availability,
+        and book your tickets in just a few clicks.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="/movies"
+           class="btn btn-primary btn-lg">
+
+          <i class="fa-solid fa-ticket"></i>
+          Book Your Ticket Now
+
+        </a>
+
+        <a href="/movies"
+           class="btn-outline-custom">
+
+          Watch Movies
+
+        </a>
+
+      </div>
+
+      <div class="hero-contact">
+
+        <span>
+          <i class="fa-solid fa-phone"></i>
+          +91 98765 43210
+        </span>
+
+        <span>
+          <i class="fa-solid fa-envelope"></i>
+          support@bookmymovie.com
+        </span>
+
+      </div>
+
+      <!-- FEATURE BOXES -->
+
+      <div class="feature-box-wrapper">
+
+        <div class="feature-box">
+
+          <h4>🎟 Instant Booking</h4>
+
+          <p>
+            Book movie tickets instantly without waiting in queues.
+          </p>
+
+        </div>
+
+        <div class="feature-box">
+
+          <h4>💺 Smart Seat Selection</h4>
+
+          <p>
+            Choose your favorite seats with live availability.
+          </p>
+
+        </div>
+
+        <div class="feature-box">
+
+          <h4>💳 Secure Payments</h4>
+
+          <p>
+            Razorpay powered secure and fast online payments.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================= FEATURED MOVIES ================= -->
+
+  <section class="featured-movies">
+
+    <div class="container">
+
+      <h2 class="text-center mb-5"
+          th:if="${!movies.isEmpty()}">
+
+        Featured Movies
+
+      </h2>
+
+      <div class="row">
+
+        <div class="col-lg-4 col-md-6 mb-5"
+             th:each="movie : ${movies}">
+
+          <div class="card shadow h-100 movie-card">
+
+            <img th:src="${movie.imageLink}"
+                 class="card-img-top"
+                 alt="Movie Image">
+
+            <div class="card-body">
+
+              <h4 th:text="${movie.name}"></h4>
+
+              <p>
+                <strong>Genre :</strong>
+                <span th:text="${movie.genre}"></span>
+              </p>
+
+              <p>
+                <strong>Language :</strong>
+                <span th:text="${movie.language}"></span>
+              </p>
+
+              <p>
+                <strong>Duration :</strong>
+                <span th:text="${movie.duration}"></span>
+                mins
+              </p>
+
+              <p>
+                <strong>Price :</strong>
+                ₹ <span th:text="${movie.price}"></span>
+              </p>
+
+              <a th:href="'/customer/view-show/'+${movie.id}"
+                 class="btn btn-primary movie-btn">
+
+                Book Ticket
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<th:block th:insert="~{/fragments/footer.html}" />
+
+<script src="/js/alert.js"></script>
+
+</body>
+
+</html>

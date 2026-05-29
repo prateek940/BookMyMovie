@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+  <title>BookMyMovie - Add Movie</title>
+
+  <th:block th:insert="~{/fragments/head.html}" />
+
+  <link rel="stylesheet" href="/css/add-movie.css">
+
+</head>
+
+<body>
+
+<th:block th:insert="~{/fragments/navbar.html}" />
+
+<th:block th:insert="~{/fragments/message.html}" />
+
+<main>
+
+  <div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+      <div class="col-md-8">
+
+        <div class="form-container">
+
+          <h2 class="text-center mb-4">
+            Add New Movie
+          </h2>
+
+          <form th:action="@{/admin/add-movie}" method="post">
+
+            <div class="mb-3">
+              <label class="form-label">Movie Name</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="name"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Language</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="language"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Genre</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="genre"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+
+              <textarea class="form-control"
+                        name="description"
+                        rows="3"
+                        required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Cast</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="cast"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Duration</label>
+
+              <input type="number"
+                     class="form-control"
+                     name="duration"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Trailer Link</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="trailerLink"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Release Date</label>
+
+              <input type="date"
+                     class="form-control"
+                     name="releaseDate"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Ticket Price</label>
+
+              <input type="number"
+                     class="form-control"
+                     name="price"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Image Link</label>
+
+              <input type="text"
+                     class="form-control"
+                     name="imageLink"
+                     required>
+            </div>
+
+            <div class="d-grid">
+
+              <button type="submit"
+                      class="btn btn-primary">
+
+                Add Movie
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<th:block th:insert="~{/fragments/footer.html}" />
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/alert.js"></script>
+
+</body>
+
+</html>
